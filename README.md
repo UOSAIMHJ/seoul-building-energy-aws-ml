@@ -18,6 +18,13 @@ Anomaly Detection (Isolation Forest): Trains an unsupervised Isolation Forest (n
 
 Composite Retrofit Priority Score: Converts the raw anomaly score and building age into min-max normalized indices and computes a weighted priority score (0–100 scale): Priority Score = (0.7 * Normalized Anomaly Score + 0.3 * Normalized Building Age) * 100. This balances immediate energy waste (70%) with structural aging (30%) to output the Top 10 Green Retrofit Priority Buildings as a CSV report (retrofit_priority_results.csv).
 
+4. Tech Stack
+Cloud & Data Engineering: AWS Lambda, Amazon S3, Amazon Athena, boto3
+
+Data Science & ML: Python, pandas, numpy, scikit-learn (StandardScaler, Isolation Forest)
+
+Domain: Urban Engineering (Low-Carbon Urban Planning, Policy Prioritization), Architectural Engineering (BEMS, EUI, Green Retrofitting)
+
 # 서울시 건물 에너지 과소비 탐지 및 리모델링 우선순위 분석
 지자체의 건물 에너지 데이터(전기, 도시가스, 건축물대장)를 수집하고, Isolation Forest 모델을 활용해 에너지 소비 이상치를 탐지하며, 그린 리모델링이 시급한 노후 건물의 우선순위를 도출하는 서버리스 AWS 및 머신러닝 파이프라인입니다.
 
@@ -47,15 +54,6 @@ Composite Retrofit Priority Score: Converts the raw anomaly score and building a
 
 도메인: 도시공학(저탄소 도시계획, 정책 우선순위 산정), 건축공학(BEMS, EUI, 그린 리모델링)
 
-4. Tech Stack
-Cloud & Data Engineering: AWS Lambda, Amazon S3, Amazon Athena, boto3
-
-Data Science & ML: Python, pandas, numpy, scikit-learn (StandardScaler, Isolation Forest)
-
-Domain: Urban Engineering (Low-Carbon Urban Planning, Policy Prioritization), Architectural Engineering (BEMS, EUI, Green Retrofitting)
-
-
-
 ## Architecture
 
 ```mermaid
@@ -65,7 +63,3 @@ flowchart LR
     C -->|SQL Aggregation| D["Amazon Athena<br/>District & Usage Analytics"]
     C -->|ML Input| E["Python (scikit-learn)<br/>Isolation Forest Anomaly Detection"]
     E -->|Output| F["Green Retrofit<br/>Priority Top 10 Report"]
-
-## Quick Start
-pip install -r requirements.txt
-python model.py
